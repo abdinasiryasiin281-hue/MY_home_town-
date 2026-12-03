@@ -1,0 +1,990 @@
+/* ==========================================================
+   GAROOWE HOMETOWN WEBSITE
+   Abdinasir Yasiin Abdule
+
+   EASY CUSTOMIZATION:
+   1. Change colors in :root.
+   2. Change spacing in the section rules.
+   3. Change image URLs directly in index.html.
+   4. Responsive rules are at the bottom.
+   ========================================================== */
+
+
+/* ==========================================================
+   1. COLOR VARIABLES
+   Change these values to change the whole website theme.
+   ========================================================== */
+
+:root {
+  --blue: #1688d8;
+  --blue-dark: #063b66;
+  --green: #1d9b62;
+  --gold: #e7b84b;
+  --gold-light: #fff3cf;
+
+  --white: #ffffff;
+  --cream: #fffaf0;
+  --light: #f5f8fb;
+  --text: #263746;
+  --muted: #667684;
+
+  --radius: 20px;
+  --shadow: 0 12px 35px rgba(6, 59, 102, 0.14);
+}
+
+
+/* ==========================================================
+   2. RESET / BASIC STYLES
+   ========================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 75px;
+}
+
+body {
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    Arial,
+    sans-serif;
+
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p {
+  color: var(--muted);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+ul {
+  list-style: none;
+}
+
+
+/* ==========================================================
+   3. REUSABLE LAYOUT
+   ========================================================== */
+
+.container {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 90px 0;
+}
+
+.section-light {
+  background: var(--cream);
+}
+
+.section-white {
+  background: var(--white);
+}
+
+.section-soft {
+  background:
+    linear-gradient(135deg, #23895d 0%, #eef9f2 100%);
+}
+
+.section-dark {
+  background:
+    linear-gradient(135deg, #050102 0%, #f1d3db 100%);
+}
+
+.section-heading {
+  margin-bottom: 50px;
+}
+
+.section-heading.center {
+  text-align: center;
+}
+
+.section-heading.left {
+  text-align: left;
+}
+
+.section-heading h2 {
+  color: var(--blue-dark);
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-top: 5px;
+}
+
+.light-heading h2 {
+  color: var(--white);
+}
+
+.section-heading p {
+  max-width: 680px;
+  margin: 14px auto 0;
+}
+
+.section-heading.left p {
+  margin-left: 0;
+}
+
+.section-number {
+  display: inline-block;
+  color: var(--green);
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.light-heading .section-number {
+  color: var(--gold);
+}
+
+
+/* ==========================================================
+   4. NAVIGATION
+   ========================================================== */
+
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+
+  background: rgba(3, 31, 54, 0.55);
+  backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nav-container {
+  width: min(1200px, 90%);
+  min-height: 70px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  color: var(--gold);
+  font-size: 1.25rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-links a {
+  display: block;
+  padding: 9px 13px;
+  color: var(--white);
+  border-radius: 30px;
+  font-size: 0.9rem;
+  transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+  background: var(--gold);
+  color: var(--blue-dark);
+  transform: translateY(-2px);
+}
+
+#menu-toggle {
+  display: none;
+}
+
+.menu-button {
+  display: none;
+  color: var(--white);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+
+/* ==========================================================
+   5. HERO
+   The hero image can be changed by replacing the URL below.
+   ========================================================== */
+
+.hero {
+  position: relative;
+  min-height: 95vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 100px 5% 70px;
+
+  text-align: center;
+  color: var(--white);
+
+  background:
+    linear-gradient(
+      rgba(142, 181, 213, 0.5),
+      rgba(156, 181, 202, 0.2)
+    ),
+    url("images (1).jpg") no-repeat;
+
+  background-size: cover;
+  background-position: center;
+}
+
+.hero::before {
+  content: "★";
+  position: absolute;
+  right: 7%;
+  bottom: 12%;
+
+  color: rgba(255, 255, 255, 0.1);
+  font-size: clamp(5rem, 15vw, 12rem);
+  line-height: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  width: min(800px, 100%);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 15px;
+
+  color: var(--gold);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  text-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+}
+
+.hero h2 {
+  margin: 15px 0;
+
+  color: var(--gold);
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+}
+
+.hero p {
+  max-width: 720px;
+  margin: 0 auto 30px;
+
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.08rem;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-block;
+
+  padding: 13px 28px;
+  border-radius: 50px;
+
+  font-weight: 800;
+  transition: 0.3s ease;
+}
+
+.btn-primary {
+  color: var(--blue-dark);
+  background: linear-gradient(90deg, var(--gold), #f8d67d);
+}
+
+.btn-outline {
+  color: var(--white);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+.flag-stripe {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 8px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #4189dd 0 33%,
+      #ffffff 33% 66%,
+      #1e9e5a 66% 100%
+    );
+}
+
+
+/*
+   6. INTRODUCTION
+    */
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.two-column article > p {
+  margin-bottom: 18px;
+}
+
+.info-box {
+  margin-top: 28px;
+  padding: 22px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+
+  color: var(--white);
+  background:
+    linear-gradient(135deg, var(--blue-dark), var(--blue));
+
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.info-box span {
+  display: block;
+  margin-bottom: 2px;
+
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.info-box strong {
+  display: block;
+  color: var(--white);
+}
+
+.main-image {
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.main-image img {
+  min-height: 430px;
+  object-fit: cover;
+  transition: 0.6s ease;
+}
+
+.main-image:hover img {
+  transform: scale(1.06);
+}
+
+
+.wide-video figcaption {
+  padding: 10px 15px;
+  color: var(--white);
+  background: var(--blue-dark);
+  font-size: 0.85rem;
+}
+
+
+/* ==========================================================
+   7. HISTORY TIMELINE
+   ========================================================== */
+
+.timeline {
+  width: min(850px, 100%);
+  margin: 0 auto 55px;
+
+  border-left: 4px solid var(--gold);
+  padding-left: 32px;
+}
+
+.timeline-item {
+  position: relative;
+
+  margin-bottom: 24px;
+  padding: 24px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+
+  transition: 0.3s ease;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-item:hover {
+  transform: translateX(7px);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.timeline-item h3 {
+  margin-bottom: 8px;
+  color: var(--white);
+}
+
+.timeline-item p {
+  color: #c9d9e8;
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 25px;
+  left: -45px;
+
+  width: 19px;
+  height: 19px;
+
+  background: var(--green);
+  border: 4px solid var(--gold);
+  border-radius: 50%;
+}
+
+.wide-video {
+  width: min(850px, 100%);
+  margin: 0 auto;
+
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.wide-video video {
+  display: block;
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+
+/* ==========================================================
+   8. CULTURE CARDS
+   ========================================================== */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.culture-card {
+  padding: 30px;
+
+  background: var(--white);
+  border-radius: var(--radius);
+  border-top: 5px solid var(--blue);
+
+  box-shadow: var(--shadow);
+
+  transition: 0.35s ease;
+}
+
+.culture-card:nth-child(3n + 2) {
+  border-top-color: var(--green);
+}
+
+.culture-card:nth-child(3n) {
+  border-top-color: var(--gold);
+}
+
+.culture-card:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 20px 45px rgba(6, 59, 102, 0.2);
+}
+
+.icon {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 2.5rem;
+}
+
+.culture-card h3 {
+  margin-bottom: 8px;
+  color: var(--blue-dark);
+}
+
+
+/* ==========================================================
+   9. ATTRACTION CARDS
+   ========================================================== */
+
+.place-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.place-card {
+  overflow: hidden;
+
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  transition: 0.4s ease;
+}
+
+.place-card:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 22px 50px rgba(6, 59, 102, 0.23);
+}
+
+.place-card img {
+  height: 235px;
+  object-fit: cover;
+
+  transition: transform 0.6s ease;
+}
+
+.place-card:hover img {
+  transform: scale(1.08);
+}
+
+.place-content {
+  padding: 23px;
+}
+
+.place-label {
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.place-content h3 {
+  margin: 5px 0 8px;
+  color: var(--blue-dark);
+}
+
+
+/* ==========================================================
+   10. FOOD
+   ========================================================== */
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.food-card {
+  padding: 28px;
+
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius);
+  border: 1px solid rgba(6, 59, 102, 0.08);
+
+  box-shadow: var(--shadow);
+
+  transition: 0.3s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-7px);
+}
+
+.food-icon {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 2.4rem;
+}
+
+.food-card h3 {
+  color: var(--blue-dark);
+  margin-bottom: 7px;
+}
+
+.lifestyle-box {
+  margin-top: 45px;
+  padding: 35px;
+
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.lifestyle-box h3 {
+  margin: 5px 0 12px;
+  color: var(--blue-dark);
+  font-size: 1.6rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.tags span {
+  padding: 8px 16px;
+
+  color: var(--white);
+  background: linear-gradient(90deg, var(--blue), var(--green));
+
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+
+/* ==========================================================
+   11. GALLERY
+   ========================================================== */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 220px;
+  gap: 16px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.gallery-item.large {
+  grid-column: span 2;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition:
+    transform 0.7s ease,
+    filter 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.12);
+  filter: brightness(0.85);
+}
+
+.gallery-item figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  padding: 40px 16px 14px;
+
+  color: var(--white);
+  font-weight: 800;
+
+  background:
+    linear-gradient(
+      transparent,
+      rgba(3, 31, 54, 0.9)
+    );
+}
+
+.image-credit {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+
+/* ==========================================================
+   12. FOOTER
+   ========================================================== */
+
+footer {
+  padding: 55px 0 25px;
+
+  color: #c9d9e8;
+  background:
+    linear-gradient(135deg, #062f52, #061b30);
+
+  border-top: 7px solid var(--gold);
+}
+
+.footer-container {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+footer h2 {
+  color: var(--gold);
+}
+
+footer p {
+  color: #c9d9e8;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+  margin: 22px 0;
+}
+
+.footer-links a {
+  transition: 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.quote {
+  margin: 20px 0;
+  font-style: italic;
+}
+
+footer small {
+  opacity: 0.65;
+}
+
+
+/* ==========================================================
+   13. RESPONSIVE DESIGN
+   ========================================================== */
+
+
+/* TABLET: 1024px and below */
+@media (max-width: 1024px) {
+
+  .nav-links a {
+    padding: 8px 9px;
+    font-size: 0.82rem;
+  }
+
+  .card-grid,
+  .place-grid,
+  .food-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .wide-video img(
+ width: 500px;
+  )
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* SMALL TABLET: 768px and below */
+@media (max-width: 768px) {
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .nav-container {
+    min-height: 65px;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 65px;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    max-height: 0;
+    overflow: hidden;
+
+    padding: 0 5%;
+
+    background: var(--blue-dark);
+
+    transition: max-height 0.4s ease;
+  }
+
+  #menu-toggle:checked ~ .nav-links {
+    max-height: 500px;
+    padding-bottom: 15px;
+  }
+
+  .nav-links a {
+    padding: 14px;
+    text-align: center;
+    font-size: 1rem;
+  }
+
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .main-image img {
+    min-height: 330px;
+  }
+
+  .wide-video video {
+    height: 300px;
+    width: 100%;
+  }
+
+  .gallery-item.large {
+    grid-column: span 1;
+  }
+}
+
+
+/* MOBILE: 480px and below */
+@media (max-width: 480px) {
+
+  .container,
+  .nav-container,
+  .footer-container {
+    width: 92%;
+  }
+
+  .section {
+    padding: 55px 0;
+  }
+
+  .hero {
+    min-height: 88vh;
+    padding: 100px 4% 65px;
+  }
+
+  .hero h1 {
+    font-size: 2.7rem;
+  }
+
+  .hero p {
+    font-size: 0.98rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn {
+    width: min(280px, 100%);
+    text-align: center;
+  }
+
+  .info-box {
+    grid-template-columns: 1fr;
+  }
+
+  .card-grid,
+  .place-grid,
+  .food-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline {
+    padding-left: 24px;
+  }
+
+  .timeline-dot {
+    left: -37px;
+  }
+
+  .wide-video video {
+    height: 240px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 240px;
+  }
+
+  .gallery-item.large {
+    grid-column: auto;
+  }
+
+  .lifestyle-box {
+    padding: 25px 20px;
+  }
+
+  .footer-links {
+    gap: 10px 16px;
+  }
+}
+
+
+/* LOCATION LABEL FOR THE EXPLORE GALLERY */
+.gallery-location {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin: 28px auto 0;
+  padding: 18px 24px;
+  width: fit-content;
+  max-width: 100%;
+  text-align: center;
+  background: var(--white);
+  border: 1px solid rgba(6, 59, 102, 0.10);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.gallery-location span {
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.gallery-location strong { color: var(--blue-dark); }
